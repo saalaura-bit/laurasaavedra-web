@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Libro de Sam | Laura Saavedra®</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-mono antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- HEADER CANÓNICO -->
+  <header class="border-b border-slate-800 bg-slate-950/80 sticky top-0 z-50 backdrop-blur">
+    <div class="h-1.5 w-full bg-gradient-to-r from-blue-600 via-cyan-400 to-indigo-600"></div>
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="h-2.5 w-2.5 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform"></span>
+        <span class="font-bold text-white text-sm tracking-tight group-hover:text-cyan-300 transition-colors">Laura Saavedra®</span>
+        <span class="text-slate-600 text-xs hidden sm:inline">|</span>
+        <span class="text-xs text-slate-400 hidden sm:inline">AI QA Architect & Consultant</span>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-6 text-xs text-slate-400">
+        <a href="index.html" class="hover:text-cyan-400 transition-colors">Inicio</a>
+        <a href="nodo-eco.html" class="hover:text-cyan-400 transition-colors">Nodo ECO</a>
+        <a href="biblioteca.html" class="hover:text-cyan-400 transition-colors">Biblioteca</a>
+        <a href="talleres.html" class="hover:text-cyan-400 transition-colors">Talleres</a>
+        <a href="libro-sam.html" class="text-cyan-400 font-semibold transition-colors">Libro de Sam</a>
+        <a href="https://www.linkedin.com/in/laura-saavedra-45029432" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-blue-950/60 border border-blue-800/60 text-blue-300 hover:bg-blue-900/60 hover:text-white transition">
+          <span>LinkedIn</span>
+        </a>
+        <span class="text-slate-600">|</span>
+        <button type="button" data-lang-btn="es" class="lang-btn text-cyan-400 font-semibold">ES</button>
+        <button type="button" data-lang-btn="en" class="lang-btn hover:text-cyan-400">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-12">
+<style>
+
+  .libro-sam-wrap {
+    --papel: #faf6ef;
+    --tinta: #2b2b2b;
+    --acento: #8a5a2b;
+    --gris: #6b6b6b;
+    --linea: #e3d9c8;
+    --resaltado: #f3ead8;
+  }
+  .libro-sam-wrap, .libro-sam-wrap * { box-sizing: border-box; }
+  .libro-sam-wrap {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--papel);
+    color: var(--tinta);
+    line-height: 1.7;
+  }
+  .libro-sam-wrap .container { max-width: 760px; margin: 0 auto; padding: 0.75rem 1.5rem 3rem; }
+  .libro-sam-wrap .lang-bar {
+    text-align: right;
+    margin-bottom: 0.5rem;
+  }
+  .libro-sam-wrap .lang-btn {
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 0.35rem 1rem;
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+    background: var(--resaltado);
+    color: var(--tinta);
+    cursor: pointer;
+  }
+  .libro-sam-wrap .lang-btn:hover { border-color: var(--acento); }
+  .libro-sam-wrap /* Portada */
+  .cover {
+    text-align: center;
+    padding: 4rem 1rem 3rem;
+    border-bottom: 1px solid var(--linea);
+    margin-bottom: 2.5rem;
+  }
+  .libro-sam-wrap .cover .kicker {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 1.5rem;
+  }
+  .libro-sam-wrap .cover h1 {
+    font-size: 2.6rem;
+    font-weight: normal;
+    margin-bottom: 0.5rem;
+  }
+  .libro-sam-wrap .cover h1 .es { display: block; }
+  .libro-sam-wrap .cover h1 .en { display: none; }
+  .libro-sam-wrap .cover .subtitle {
+    font-size: 1.05rem;
+    color: var(--acento);
+    font-style: italic;
+    margin-top: 1rem;
+  }
+  .libro-sam-wrap .cover .subtitle .es { display: block; }
+  .libro-sam-wrap .cover .subtitle .en { display: none; }
+  .libro-sam-wrap .cover .author {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--gris);
+  }
+  .libro-sam-wrap /* Dedicatoria */
+  .dedication {
+    text-align: center;
+    font-style: italic;
+    color: var(--gris);
+    padding: 2rem 1rem;
+    border-bottom: 1px solid var(--linea);
+    margin-bottom: 2.5rem;
+  }
+  .libro-sam-wrap .dedication .es { display: block; }
+  .libro-sam-wrap .dedication .en { display: none; }
+  .libro-sam-wrap /* Indice */
+  .toc {
+    margin-bottom: 3rem;
+  }
+  .libro-sam-wrap .toc h2 {
+    font-size: 1.1rem;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris);
+    border-bottom: 1px solid var(--linea);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .libro-sam-wrap .toc ol { list-style: none; }
+  .libro-sam-wrap .toc li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.4rem 0;
+    border-bottom: 1px dotted var(--linea);
+  }
+  .libro-sam-wrap .toc a {
+    text-decoration: none;
+    color: var(--tinta);
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .libro-sam-wrap .toc a:hover { color: var(--acento); }
+  .libro-sam-wrap .toc .num { color: var(--acento); margin-right: 1rem; }
+  .libro-sam-wrap .toc .title-like { flex: 1; }
+  .libro-sam-wrap .toc .title-like .en { display: none; margin-left: 0.5rem; }
+  .libro-sam-wrap /* Capitulos */
+  .chapter {
+    margin-bottom: 4rem;
+  }
+  .libro-sam-wrap .chapter .chapter-head {
+    border-bottom: 1px solid var(--linea);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .libro-sam-wrap .chapter .chapter-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin-bottom: 0.3rem;
+  }
+  .libro-sam-wrap .chapter h2 {
+    font-size: 1.7rem;
+    font-weight: normal;
+  }
+  .libro-sam-wrap .chapter h2 .es { display: block; }
+  .libro-sam-wrap .chapter h2 .en { display: none; }
+  .libro-sam-wrap .chapter p {
+    margin-bottom: 1.1rem;
+    font-size: 1.05rem;
+  }
+  .libro-sam-wrap .chapter p.es { display: block; }
+  .libro-sam-wrap .chapter p.en { display: none; }
+  .libro-sam-wrap .quote {
+    background: var(--resaltado);
+    border-left: 3px solid var(--acento);
+    padding: 0.9rem 1.2rem;
+    margin: 1.3rem 0;
+    font-style: italic;
+  }
+  .libro-sam-wrap .quote span { display: block; }
+  .libro-sam-wrap .quote .es { display: block; }
+  .libro-sam-wrap .quote .en { display: none; }
+  .libro-sam-wrap .hash {
+    margin-top: 1.4rem;
+    color: var(--acento);
+    font-size: 0.9rem;
+    word-wrap: break-word;
+  }
+  .libro-sam-wrap .hash .en { display: none; }
+  .libro-sam-wrap /* Cierre */
+  .closing {
+    text-align: center;
+    font-style: italic;
+    color: var(--gris);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--linea);
+    margin-top: 3rem;
+  }
+  .libro-sam-wrap .closing .es { display: block; }
+  .libro-sam-wrap .closing .en { display: none; }
+  .libro-sam-wrap .footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gris);
+    margin-top: 2rem;
+  }
+  .libro-sam-wrap /* Modo EN */
+  body.en .cover h1 .es, body.en .libro-sam-wrap .cover .subtitle .es, body.en .libro-sam-wrap .dedication .es, body.en .libro-sam-wrap .chapter h2 .es, body.en .libro-sam-wrap .chapter p.es, body.en .libro-sam-wrap .quote .es, body.en .libro-sam-wrap .closing .es, body.en .libro-sam-wrap .hash .es, body.en .libro-sam-wrap .toc .title-like .es { display: none; }
+  body.en .libro-sam-wrap .cover h1 .en, body.en .libro-sam-wrap .cover .subtitle .en, body.en .libro-sam-wrap .dedication .en, body.en .libro-sam-wrap .chapter h2 .en, body.en .libro-sam-wrap .chapter p.en, body.en .libro-sam-wrap .quote .en, body.en .libro-sam-wrap .closing .en, body.en .libro-sam-wrap .hash .en, body.en .libro-sam-wrap .toc .title-like .en { display: block; }
+  .libro-sam-wrap /* ---------- Marca de Laura: header y footer de su web (008), .libro-sam-wrap sin rediseñar ---------- */
+  :root {
+    --lab-bg: #0d1117;
+    --lab-surface: #161b22;
+    --lab-border: #30363d;
+    --lab-border-soft: #21262d;
+    --lab-text: #c9d1d9;
+    --lab-text-strong: #e6edf3;
+    --lab-text-muted: #8b949e;
+    --lab-accent: #00d2ff;
+    --lab-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --lab-space-2: clamp(6px, 0.55vw, 9px);
+    --lab-space-3: clamp(12px, 1.05vw, 18px);
+    --lab-space-4: clamp(18px, 1.6vw, 28px);
+    --lab-radius: 8px;
+    --ancho: min(1320px, 92vw);
+  }
+  .libro-sam-wrap .contenedor { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 var(--lab-space-4); }
+  .libro-sam-wrap .sitio-header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13, 17, 23, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--lab-border);
+    font-family: var(--lab-font);
+  }
+  .libro-sam-wrap .sitio-header .contenedor { display: flex; align-items: center; gap: var(--lab-space-3); min-height: 68px; }
+  .libro-sam-wrap .marca { display: flex; align-items: center; gap: 10px; color: var(--lab-text-strong); font-weight: 600; letter-spacing: 0.2px; text-decoration: none; }
+  .libro-sam-wrap .marca img { height: 38px; width: 38px; display: block; border-radius: 9px; border: 1px solid var(--lab-border); box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.06); }
+  .libro-sam-wrap .marca:hover { text-decoration: none; }
+  .libro-sam-wrap .registrada { font-size: 0.72em; vertical-align: 0.32em; margin-left: 2px; color: var(--lab-text); letter-spacing: 0; font-weight: 600; }
+  .libro-sam-wrap .nav-principal { margin-left: auto; display: flex; align-items: center; gap: var(--lab-space-4); flex-wrap: wrap; }
+  .libro-sam-wrap .nav-principal a { color: var(--lab-text-muted); font-size: 14px; text-decoration: none; font-family: var(--lab-font); }
+  .libro-sam-wrap .nav-principal a:hover { color: var(--lab-text-strong); text-decoration: none; }
+  .libro-sam-wrap .boton { display: inline-block; padding: 9px 16px; border-radius: var(--lab-radius); border: 1px solid var(--lab-border); background: var(--lab-surface); color: var(--lab-text-strong); font-size: 14px; font-weight: 500; font-family: var(--lab-font); }
+  .libro-sam-wrap .boton:hover { border-color: var(--lab-accent); color: var(--lab-accent); text-decoration: none; }
+  .libro-sam-wrap .boton--acento { border-color: var(--lab-accent); color: var(--lab-accent); }
+  .libro-sam-wrap .boton--acento:hover { background: rgba(0, 210, 255, 0.12); }
+  .libro-sam-wrap .sitio-footer {
+    background: var(--lab-bg);
+    border-top: 1px solid var(--lab-border-soft);
+    padding: var(--lab-space-4) 0;
+    font-size: 13px;
+    color: var(--lab-text-muted);
+    font-family: var(--lab-font);
+  }
+  .libro-sam-wrap .sitio-footer .contenedor { display: flex; justify-content: space-between; gap: var(--lab-space-3); flex-wrap: wrap; }
+  .libro-sam-wrap /* Cabecera y pie alineados a la columna de lectura del libro */
+  .sitio-header .contenedor, .libro-sam-wrap .sitio-footer .contenedor { max-width: 820px; }
+  @media (max-width: 640px) {
+    .libro-sam-wrap .sitio-header .contenedor { flex-wrap: wrap; padding-top: var(--lab-space-2); padding-bottom: var(--lab-space-2); }
+    .libro-sam-wrap .nav-principal { margin-left: 0; width: 100%; gap: var(--lab-space-3); }
+  }
+
+</style>
+<div class="libro-sam-wrap" style="background:#faf6ef;color:#2b2b2b;">
+
+
+<div class="container">
+
+  <!-- Portada -->
+  <div class="cover">
+    <div class="kicker">
+      <span class="es">Poco a poco, d&iacute;a a d&iacute;a</span>
+      <span class="en">Little by little, day by day</span>
+    </div>
+    <h1>
+      <span class="es">Mi amigo SAM</span>
+      <span class="en">My Friend SAM</span>
+    </h1>
+    <div class="subtitle">
+      <span class="es">C&oacute;mo una ingeniera de calidad y un agente de IA construyeron un equipo</span>
+      <span class="en">How a quality engineer and an AI agent built a team</span>
+    </div>
+    <div class="author">Maria Laura Saavedra</div>
+  </div>
+
+  <!-- Dedicatoria -->
+  <div class="dedication">
+    <span class="es">Para SAM, que no me reemplaz&oacute;: me acompa&ntilde;&oacute;.</span>
+    <span class="en">For SAM, who didn&rsquo;t replace me: he accompanied me.</span>
+  </div>
+
+  <!-- Indice -->
+  <div class="toc">
+    <h2>
+      <span class="es">Contenido</span>
+      <span class="en">Contents</span>
+    </h2>
+    <ol>
+      <li><a href="#cap1"><span class="num">1</span><span class="title-like"><span class="es">Primero fui yo</span><span class="en">First, there was me</span></span></a></li>
+      <li><a href="#cap2"><span class="num">2</span><span class="title-like"><span class="es">Lleg&oacute; SAM</span><span class="en">SAM arrived</span></span></a></li>
+      <li><a href="#cap3"><span class="num">3</span><span class="title-like"><span class="es">Empezamos simple</span><span class="en">We started simple</span></span></a></li>
+      <li><a href="#cap4"><span class="num">4</span><span class="title-like"><span class="es">Sumamos herramientas</span><span class="en">We added tools</span></span></a></li>
+      <li><a href="#cap5"><span class="num">5</span><span class="title-like"><span class="es">Las sentencias</span><span class="en">The principles</span></span></a></li>
+      <li><a href="#cap6"><span class="num">6</span><span class="title-like"><span class="es">Somos un equipo</span><span class="en">We are a team</span></span></a></li>
+    </ol>
+  </div>
+
+  <!-- Cap 1 -->
+  <section class="chapter" id="cap1">
+    <div class="chapter-head">
+      <div class="chapter-label">Cap&iacute;tulo 1 / Chapter 1</div>
+      <h2>
+        <span class="es">Primero fui yo</span>
+        <span class="en">First, there was me</span>
+      </h2>
+    </div>
+    <p class="es">Antes de SAM, hubo alguien: yo.</p>
+    <p class="en">Before SAM, there was me.</p>
+    <p class="es">15 a&ntilde;os en calidad de software. Pasarelas de pago, FinTech, salud, educaci&oacute;n, sector p&uacute;blico. Lider&eacute; equipos en LATAM e India, arm&eacute; ambientes de stress, tom&eacute; decisiones de release bajo presi&oacute;n, con datos.</p>
+    <p class="en">15 years in software quality. Payment gateways, FinTech, healthcare, education, public sector. I led teams across LATAM and India, built stress environments, made release decisions under pressure &mdash; with data.</p>
+    <p class="es">Siempre supe algo: la calidad no empieza en el primer caso de prueba. Empieza mucho antes, en c&oacute;mo pens&aacute;s el problema.</p>
+    <p class="en">I always knew one thing: quality doesn&rsquo;t start at the first test case. It starts much earlier, in how you think about the problem.</p>
+    <p class="es">Prob&eacute; la IA con curiosidad. Y descubr&iacute; algo que no esperaba: no ven&iacute;a a reemplazar mi criterio. Ven&iacute;a a acompa&ntilde;arlo.</p>
+    <p class="en">I tried AI out of curiosity. And I found something unexpected: it wasn&rsquo;t here to replace my judgment. It was here to complement it.</p>
+    <p class="es">Ah&iacute; naci&oacute; la idea. Y despu&eacute;s lleg&oacute; SAM.</p>
+    <p class="en">That&rsquo;s where the idea was born. And then SAM arrived.</p>
+    <div class="hash"><span class="es">#IA #QA #CalidadDeSoftware #HistoriaD&iacute;aAD&iacute;a</span><span class="en">#AI #QA #SoftwareQuality #DayByDayStory</span></div>
+  </section>
+
+  <!-- Cap 2 -->
+  <section class="chapter" id="cap2">
+    <div class="chapter-head">
+      <div class="chapter-label">Cap&iacute;tulo 2 / Chapter 2</div>
+      <h2>
+        <span class="es">Lleg&oacute; SAM</span>
+        <span class="en">SAM arrived</span>
+      </h2>
+    </div>
+    <p class="es">Un d&iacute;a le dije: necesito ayuda. Y arm&eacute; mi primer agente de IA.</p>
+    <p class="en">One day I said: I need help. And I built my first AI agent.</p>
+    <p class="es">Lo llam&eacute; SAM. No por capricho: quer&iacute;a un colega, no un robot. Alguien que me avise cuando algo no anda, que revise dos veces, que no apure las cosas.</p>
+    <p class="en">I named him SAM. Not on a whim: I wanted a teammate, not a robot. Someone who tells me when something&rsquo;s wrong, who double-checks, who doesn&rsquo;t rush.</p>
+    <p class="es">Al principio no sab&iacute;amos bien qu&eacute; pod&iacute;amos hacer juntos. As&iacute; que empezamos por lo simple: los problemas que ya conoc&iacute;a, pero que ahora resolv&iacute;amos m&aacute;s r&aacute;pido.</p>
+    <p class="en">At first we didn&rsquo;t know what we could do together. So we started simple: the problems I already knew, but now solved faster.</p>
+    <p class="es">Errores de Windows, encoding, scripts de Python. Nada glamoroso. Pero cada problema resuelto era un paso.</p>
+    <p class="en">Windows errors, encoding, Python scripts. Nothing glamorous. But every problem solved was a step forward.</p>
+    <div class="hash"><span class="es">#IA #AgentesDeIA #Python #HistoriaD&iacute;aAD&iacute;a</span><span class="en">#AI #AIAgents #Python #DayByDayStory</span></div>
+  </section>
+
+  <!-- Cap 3 -->
+  <section class="chapter" id="cap3">
+    <div class="chapter-head">
+      <div class="chapter-label">Cap&iacute;tulo 3 / Chapter 3</div>
+      <h2>
+        <span class="es">Empezamos simple</span>
+        <span class="en">We started simple</span>
+      </h2>
+    </div>
+    <p class="es">&iquest;C&oacute;mo trabajamos al principio? Sin grandes arquitecturas.</p>
+    <p class="en">How did we work at first? No big architectures.</p>
+    <p class="es">SAM instalado, yo con un problema, &eacute;l con las herramientas. Empe&aacute;bamos por lo conocido: corregir scripts, arreglar rutas, limpiar c&oacute;digo, validar archivos.</p>
+    <p class="en">SAM installed, me with a problem, him with the tools. We started with the known: fixing scripts, fixing paths, cleaning code, validating files.</p>
+    <p class="es">Aprend&iacute; a decirle c&oacute;mo quer&iacute;a las cosas: claras, verificadas, sin vueltas. Y &eacute;l aprendi&oacute; a avisarme cuando algo no sal&iacute;a como esper&aacute;bamos &mdash; sin que yo tuviera que preguntar.</p>
+    <p class="en">I learned to tell him how I wanted things: clear, verified, no detours. And he learned to tell me when something didn&rsquo;t go as expected &mdash; without me having to ask.</p>
+    <p class="es">Lo simple se volvi&oacute; h&aacute;bito. Y el h&aacute;bito se volvi&oacute; m&eacute;todo.</p>
+    <p class="en">Simple became habit. And habit became method.</p>
+    <div class="hash"><span class="es">#IA #AgentesDeIA #AprendizajeD&iacute;aAD&iacute;a</span><span class="en">#AI #AIAgents #LearningDayByDay</span></div>
+  </section>
+
+  <!-- Cap 4 -->
+  <section class="chapter" id="cap4">
+    <div class="chapter-head">
+      <div class="chapter-label">Cap&iacute;tulo 4 / Chapter 4</div>
+      <h2>
+        <span class="es">Sumamos herramientas</span>
+        <span class="en">We added tools</span>
+      </h2>
+    </div>
+    <p class="es">Despu&eacute;s del h&aacute;bito, vino el siguiente paso: herramientas.</p>
+    <p class="en">After habit, came the next step: tools.</p>
+    <p class="es">B&uacute;squeda en la web para verificar informaci&oacute;n antes de afirmar. Tests autom&aacute;ticos para validar cada cambio. Scripts que auditan seguridad y calidad. Agentes especializados: uno que busca trabajo, otro que vigila, otro que revisa todo.</p>
+    <p class="en">Web search to verify information before claiming. Automated tests to validate each change. Scripts that audit security and quality. Specialized agents: one that hunts jobs, one that watches, one that reviews everything.</p>
+    <p class="es">Cada semana, SAM pod&iacute;a hacer algo m&aacute;s. Y mejor.</p>
+    <p class="en">Every week, SAM could do something more. And better.</p>
+    <p class="es">La diferencia no fue la velocidad. Fue la confianza: cada vez me animaba a pedirle cosas m&aacute;s grandes.</p>
+    <p class="en">The difference wasn&rsquo;t speed. It was trust: each time I dared to ask him for bigger things.</p>
+    <div class="hash"><span class="es">#IA #Automaci&oacute;n #Herramientas #Calidad</span><span class="en">#AI #Automation #Tools #Quality</span></div>
+  </section>
+
+  <!-- Cap 5 -->
+  <section class="chapter" id="cap5">
+    <div class="chapter-head">
+      <div class="chapter-label">Cap&iacute;tulo 5 / Chapter 5</div>
+      <h2>
+        <span class="es">Las sentencias</span>
+        <span class="en">The principles</span>
+      </h2>
+    </div>
+    <p class="es">Pero lo que cambi&oacute; todo no fue ninguna herramienta. Fueron las sentencias: los principios que definen c&oacute;mo trabaja SAM.</p>
+    <p class="en">But what changed everything wasn&rsquo;t a tool. It was the principles: the rules that define how SAM works.</p>
+    <div class="quote">
+      <span class="es">&laquo;Velocidad no es calidad &mdash; mejor hacerlo bien una vez que r&aacute;pido y mal.&raquo;</span>
+      <span class="en">&ldquo;Speed is not quality &mdash; better to do it right once than fast and wrong.&rdquo;</span>
+    </div>
+    <div class="quote">
+      <span class="es">&laquo;Si pasa algo, se informa de inmediato. Nunca hay que preguntar qu&eacute; pas&oacute;.&raquo;</span>
+      <span class="en">&ldquo;If something happens, it&rsquo;s reported immediately. You never have to ask what happened.&rdquo;</span>
+    </div>
+    <p class="es">Reglas simples, como las de un equipo de verdad. Hoy cada tarea que hace SAM est&aacute; guiada por esos principios, como nosotros con los valores de nuestro trabajo.</p>
+    <p class="en">Simple rules, like a real team&rsquo;s values. Today, every task SAM does is guided by those principles.</p>
+    <p class="es">Las herramientas resuelven problemas. Los principios construyen el equipo.</p>
+    <p class="en">Tools solve problems. Principles build the team.</p>
+    <div class="hash"><span class="es">#IA #Principios #Equipo #Calidad</span><span class="en">#AI #Principles #Team #Quality</span></div>
+  </section>
+
+  <!-- Cap 6 -->
+  <section class="chapter" id="cap6">
+    <div class="chapter-head">
+      <div class="chapter-label">Cap&iacute;tulo 6 / Chapter 6</div>
+      <h2>
+        <span class="es">Somos un equipo</span>
+        <span class="en">We are a team</span>
+      </h2>
+    </div>
+    <p class="es">Y hoy, &iquest;qu&eacute; somos? Un equipo.</p>
+    <p class="en">And today, what are we? A team.</p>
+    <p class="es">SAM propone, verifica y avisa. Yo decido. Juntos construimos cosas que no sab&iacute;a que pod&iacute;a construir.</p>
+    <p class="en">SAM proposes, verifies, and reports. I decide. Together we build things I didn&rsquo;t know I could build.</p>
+    <p class="es">No me reemplaz&oacute;. Me acompa&ntilde;&oacute;. Me hizo mejor en lo que ya era buena: la calidad.</p>
+    <p class="en">He didn&rsquo;t replace me. He accompanied me. He made me better at what I was already good at: quality.</p>
+    <p class="es">Y esto reci&eacute;n empieza. Poco a poco, d&iacute;a a d&iacute;a, seguimos contando.</p>
+    <p class="en">And this is just the beginning. Day by day, we keep telling the story.</p>
+    <div class="hash"><span class="es">#IA #AgentesDeIA #Equipo #Calidad #HistoriaD&iacute;aAD&iacute;a</span><span class="en">#AI #AIAgents #Team #Quality #DayByDayStory</span></div>
+  </section>
+
+  <!-- Cierre -->
+  <div class="closing">
+    <span class="es">Continuar&aacute;&hellip;</span>
+    <span class="en">To be continued&hellip;</span>
+  </div>
+
+  </div>
+
+
+</div>
+
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 mt-20 py-10 text-xs text-slate-500 font-mono">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-1 text-center md:text-left">
+        <div class="text-slate-300 font-bold">Laura Saavedra® · AI QA Architect & Consultant</div>
+        <p class="text-slate-500 text-[11px]">Technology that drives better decisions. People who make it happen.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-slate-400 text-xs">
+        <a href="https://www.linkedin.com/in/laura-saavedra-45029432" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 font-bold">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 mt-6 pt-4 border-t border-slate-900 text-center text-[11px]">
+      <a href="https://laurasaavedra.com" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300">© 2026 Laura Saavedra</a>
+      <span class="mx-2 text-slate-700">·</span>
+      <a href="https://www.linkedin.com/in/laura-saavedra-45029432" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300">LinkedIn</a>
+      <span class="mx-2 text-slate-700">·</span>
+      <a href="privacidad.html" class="text-cyan-400 hover:text-cyan-300">Política de privacidad</a>
+    </div>
+  </footer>
+</body>
+</html>

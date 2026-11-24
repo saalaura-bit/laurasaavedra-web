@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Técnica & Stack | Laura Saavedra®</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-mono antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- HEADER CANÓNICO -->
+  <header class="border-b border-slate-800 bg-slate-950/80 sticky top-0 z-50 backdrop-blur">
+    <div class="h-1.5 w-full bg-gradient-to-r from-blue-600 via-cyan-400 to-indigo-600"></div>
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="h-2.5 w-2.5 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform"></span>
+        <span class="font-bold text-white text-sm tracking-tight group-hover:text-cyan-300 transition-colors">Laura Saavedra®</span>
+        <span class="text-slate-600 text-xs hidden sm:inline">|</span>
+        <span class="text-xs text-slate-400 hidden sm:inline">AI QA Architect & Consultant</span>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-6 text-xs text-slate-400">
+        <a href="index.html" class="hover:text-cyan-400 transition-colors">Inicio</a>
+        <a href="nodo-eco.html" class="hover:text-cyan-400 transition-colors">Nodo ECO</a>
+        <a href="biblioteca.html" class="text-cyan-400 font-semibold transition-colors">Biblioteca</a>
+        <a href="talleres.html" class="hover:text-cyan-400 transition-colors">Talleres</a>
+        <a href="libro-sam.html" class="hover:text-cyan-400 transition-colors">Libro de Sam</a>
+        <a href="https://www.linkedin.com/in/laura-saavedra-45029432" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-blue-950/60 border border-blue-800/60 text-blue-300 hover:bg-blue-900/60 hover:text-white transition">
+          <span>LinkedIn</span>
+        </a>
+        <span class="text-slate-600">|</span>
+        <button type="button" data-lang-btn="es" class="lang-btn text-cyan-400 font-semibold">ES</button>
+        <button type="button" data-lang-btn="en" class="lang-btn hover:text-cyan-400">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-12">
+    <header class="border-b border-slate-800 pb-8 mb-10">
+      <span class="text-xs uppercase tracking-widest text-cyan-400 font-bold">Knowledge Base</span>
+      <h1 class="text-3xl font-bold text-white mt-2">Biblioteca Técnica: Fichas & Estándares</h1>
+      <p class="text-slate-400 text-xs mt-2 max-w-2xl leading-relaxed">
+        Repositorio de criterios técnicos y fichas enlazables para compartir en redes, auditorías y talleres.
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      
+      <!-- Índice lateral de navegación -->
+      <aside class="md:col-span-1">
+        <div class="sticky top-24 p-4 rounded-lg border border-slate-800 bg-slate-900/40 text-xs space-y-3">
+          <div class="text-slate-400 uppercase text-[10px] tracking-wider font-bold border-b border-slate-800 pb-2">Índice Temático</div>
+          <a href="#sec-injection" class="block text-slate-300 hover:text-cyan-400 transition">01. OWASP LLM01</a>
+          <a href="#qa-equivalence" class="block text-slate-300 hover:text-cyan-400 transition">02. ISTQB BVA</a>
+          <a href="#code-contracts" class="block text-slate-300 hover:text-cyan-400 transition">03. Pydantic Schemas</a>
+        </div>
+      </aside>
+
+      <!-- Fichas Técnicas -->
+      <section class="md:col-span-3 space-y-8 text-xs">
+        
+        <!-- Ficha 1: OWASP -->
+        <article id="sec-injection" class="p-6 rounded-lg border border-slate-800 bg-slate-900/40 scroll-mt-24 space-y-3">
+          <div class="flex justify-between items-start pb-2 border-b border-slate-800">
+            <div>
+              <span class="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">Seguridad en IA</span>
+              <h2 class="text-base font-bold text-white mt-0.5">01. Prompt Injection & OWASP Top 10 for LLM</h2>
+            </div>
+            <a href="#sec-injection" class="text-slate-500 hover:text-cyan-400 text-[11px]">#permalink</a>
+          </div>
+          <p class="text-slate-300 leading-relaxed">
+            Inyectar prompts es el equivalente moderno a la inyección SQL tradicional: mezclar entradas no confiables con directivas de control del modelo. La solución no es añadir más instrucciones en texto libre, sino aislar capas de inferencia y validar tipos.
+          </p>
+          <div class="p-3 bg-slate-950 rounded border-l-2 border-cyan-400 text-slate-400 text-[11px]">
+            <strong class="text-slate-200">Mitigación en Nodo ECO:</strong> Sanitización sintáctica en el nodo Ingesta y validación de salida obligatoria con esquemas cerrados.
+          </div>
+          <div class="pt-2">
+            <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">Estándar Oficial OWASP LLM01 ↗</a>
+          </div>
+        </article>
+
+        <!-- Ficha 2: ISTQB -->
+        <article id="qa-equivalence" class="p-6 rounded-lg border border-slate-800 bg-slate-900/40 scroll-mt-24 space-y-3">
+          <div class="flex justify-between items-start pb-2 border-b border-slate-800">
+            <div>
+              <span class="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">Quality Engineering</span>
+              <h2 class="text-base font-bold text-white mt-0.5">02. Partición Equivalente & Valores Límite (BVA)</h2>
+            </div>
+            <a href="#qa-equivalence" class="text-slate-500 hover:text-cyan-400 text-[11px]">#permalink</a>
+          </div>
+          <p class="text-slate-300 leading-relaxed">
+            Técnica formal ISTQB para maximizar la cobertura reduciendo combinatorias infinitas. Divide el dominio en particiones deterministas (válidas e inválidas) y evalúa los comportamientos extremos de frontera.
+          </p>
+          <div class="p-3 bg-slate-950 rounded border-l-2 border-cyan-400 text-slate-400 text-[11px]">
+            <strong class="text-slate-200">Impacto en Automatización:</strong> Reduce el tamaño de las suites de prueba mientras incrementa la capacidad real de detección de defectos.
+          </div>
+          <div class="pt-2">
+            <a href="https://www.istqb.org" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">Syllabus ISTQB Foundation Level ↗</a>
+          </div>
+        </article>
+
+        <!-- Ficha 3: Pydantic -->
+        <article id="code-contracts" class="p-6 rounded-lg border border-slate-800 bg-slate-900/40 scroll-mt-24 space-y-3">
+          <div class="flex justify-between items-start pb-2 border-b border-slate-800">
+            <div>
+              <span class="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">Arquitectura de Código</span>
+              <h2 class="text-base font-bold text-white mt-0.5">03. Contratos de Datos con Pydantic y Tipado Fuerte</h2>
+            </div>
+            <a href="#code-contracts" class="text-slate-500 hover:text-cyan-400 text-[11px]">#permalink</a>
+          </div>
+          <p class="text-slate-300 leading-relaxed">
+            Las salidas probabilísticas de los modelos de lenguaje deben convertirse en tipos estructurados e inmutables antes de procesar cualquier regla de negocio o persistencia en base de datos.
+          </p>
+          <div class="p-3 bg-slate-950 rounded border-l-2 border-cyan-400 text-slate-400 text-[11px]">
+            <strong class="text-slate-200">Beneficio:</strong> Ante respuestas malformadas, la aplicación falla de forma determinista y controlada en la frontera, evitando efectos colaterales silenciosos.
+          </div>
+          <div class="pt-2">
+            <a href="https://docs.pydantic.dev/" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">Documentación Oficial de Pydantic ↗</a>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER CANÓNICO -->
+  <footer class="border-t border-slate-800 bg-slate-950 mt-20 py-10 text-xs text-slate-500 font-mono">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-1 text-center md:text-left">
+        <div class="text-slate-300 font-bold">Laura Saavedra® · AI QA Architect & Consultant</div>
+        <p class="text-slate-500 text-[11px]">Technology that drives better decisions. People who make it happen.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-slate-400 text-xs">
+        <a href="https://www.linkedin.com/in/laura-saavedra-45029432" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 font-bold">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 mt-6 pt-4 border-t border-slate-900 text-center text-[11px]">
+      <a href="https://laurasaavedra.com" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300">© 2026 Laura Saavedra</a>
+      <span class="mx-2 text-slate-700">·</span>
+      <a href="https://www.linkedin.com/in/laura-saavedra-45029432" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300">LinkedIn</a>
+      <span class="mx-2 text-slate-700">·</span>
+      <a href="privacidad.html" class="text-cyan-400 hover:text-cyan-300">Política de privacidad</a>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,604 @@
+/* ============================================================
+   laurasaavedra.com — hoja de estilos
+   Base: tokens del sistema de diseño de Nodo Eco
+   (templates/diseno/design-system.md, v1.0)
+   ============================================================ */
+
+:root {
+  --lab-bg: #0d1117;
+  --lab-surface: #161b22;
+  --lab-border: #30363d;
+  --lab-border-soft: #21262d;
+  --lab-text: #c9d1d9;
+  --lab-text-strong: #e6edf3;
+  --lab-text-muted: #8b949e;
+  --lab-accent: #00d2ff;
+  --lab-accent-soft: #58a6ff;
+
+  --lab-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --lab-font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  /* Escala de espaciado proporcional a la pantalla: crece y decrece con ella
+     en vez de quedar clavada en pixeles. El tope evita que en pantallas muy
+     grandes se separen las secciones de mas. */
+  --lab-space-2: clamp(6px, 0.55vw, 9px);
+  --lab-space-3: clamp(12px, 1.05vw, 18px);
+  --lab-space-4: clamp(18px, 1.6vw, 28px);
+  --lab-space-5: clamp(28px, 2.8vw, 48px);
+  --lab-radius: 8px;
+  --lab-radius-md: 12px;
+  /* La pagina ocupa el 92% de la pantalla, con tope para que el texto no se
+     estire de mas en monitores ultrawide. */
+  --ancho: min(1320px, 92vw);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--lab-font);
+  background: var(--lab-bg);
+  color: var(--lab-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.saltar {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--lab-accent);
+  color: #0d1117;
+  font-weight: 600;
+  border-radius: 0 0 var(--lab-radius) 0;
+}
+
+.saltar:focus {
+  left: 0;
+}
+
+a {
+  color: var(--lab-accent-soft);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 var(--lab-space-4);
+}
+
+/* ---------- header ---------- */
+
+.sitio-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(13, 17, 23, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--lab-border);
+}
+
+.sitio-header .contenedor {
+  display: flex;
+  align-items: center;
+  gap: var(--lab-space-3);
+  min-height: 68px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--lab-text-strong);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.marca img {
+  height: 38px;
+  width: 38px;
+  display: block;
+  border-radius: 9px;
+  border: 1px solid var(--lab-border);
+  box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.06);
+}
+
+.marca:hover {
+  text-decoration: none;
+}
+
+.nav-principal {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--lab-space-4);
+  flex-wrap: wrap;
+}
+
+.registrada {
+  font-size: 0.72em;
+  vertical-align: 0.32em;
+  margin-left: 2px;
+  color: var(--lab-text);
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.nav-principal a {
+  color: var(--lab-text-muted);
+  font-size: 14px;
+}
+
+.nav-principal a:hover {
+  color: var(--lab-text-strong);
+  text-decoration: none;
+}
+
+.boton {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: var(--lab-radius);
+  border: 1px solid var(--lab-border);
+  background: var(--lab-surface);
+  color: var(--lab-text-strong);
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.boton:hover {
+  border-color: var(--lab-accent);
+  color: var(--lab-accent);
+  text-decoration: none;
+}
+
+.boton--acento {
+  border-color: var(--lab-accent);
+  color: var(--lab-accent);
+}
+
+.boton--acento:hover {
+  background: rgba(0, 210, 255, 0.12);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  padding: 0 0 var(--lab-space-5);
+  border-bottom: 1px solid var(--lab-border-soft);
+}
+
+.hero h1 {
+  margin: 0 0 var(--lab-space-2);
+  font-size: clamp(34px, 6vw, 56px);
+  line-height: 1.1;
+  color: var(--lab-text-strong);
+  letter-spacing: -0.5px;
+}
+
+/* Texto que existe para Google y el lector de pantalla, pero no se dibuja:
+   el nombre real queda en el codigo aunque en pantalla lo muestre el banner. */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero .marca-hero {
+  display: block;
+  /* Banner mas chico: ya no ocupa todo el ancho. Se alinea con la columna de
+     texto (mismo margen que el .contenedor) en vez de ir a sangre. */
+  width: auto;
+  max-width: min(560px, calc(100% - 2 * var(--lab-space-4)));
+  height: auto;
+  margin: 0 0 var(--lab-space-3)
+    max(var(--lab-space-4), calc((100% - var(--ancho)) / 2 + var(--lab-space-4)));
+}
+
+.hero .rol {
+  margin: 0 0 var(--lab-space-3);
+  font-size: clamp(17px, 2.4vw, 21px);
+  color: var(--lab-text-strong);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.hero .rol .sep {
+  color: var(--lab-accent);
+  opacity: 0.55;
+  margin: 0 6px;
+  font-weight: 400;
+}
+
+.hero .posicion {
+  margin: 0 0 var(--lab-space-4);
+  font-size: clamp(16px, 2vw, 18px);
+  color: var(--lab-text);
+  max-width: 46ch;
+}
+
+.hero .posicion strong {
+  color: var(--lab-text-strong);
+  font-weight: 600;
+}
+
+.hero .acciones {
+  display: flex;
+  gap: var(--lab-space-3);
+  flex-wrap: wrap;
+}
+
+/* ---------- secciones ---------- */
+
+section {
+  padding: var(--lab-space-5) 0;
+  border-bottom: 1px solid var(--lab-border-soft);
+}
+
+section:last-of-type {
+  border-bottom: 0;
+}
+
+.titulo-seccion {
+  margin: 0 0 var(--lab-space-4);
+  font-size: 13px;
+  font-family: var(--lab-font-mono);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--lab-text-muted);
+}
+
+.prosa p {
+  margin: 0 0 var(--lab-space-3);
+  max-width: 68ch;
+  font-size: 16px;
+}
+
+.prosa p:last-child {
+  margin-bottom: 0;
+}
+
+.prosa strong {
+  color: var(--lab-text-strong);
+}
+
+/* ---------- pilares ---------- */
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--lab-space-3);
+}
+
+.tarjeta {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: var(--lab-radius);
+  padding: var(--lab-space-4);
+}
+
+.tarjeta h3 {
+  margin: 0 0 var(--lab-space-2);
+  font-size: 17px;
+  color: var(--lab-text-strong);
+}
+
+.tarjeta p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--lab-text);
+}
+
+.tarjeta ul {
+  margin: var(--lab-space-2) 0 0;
+  padding-left: 18px;
+  font-size: 14.5px;
+}
+
+.tarjeta li {
+  margin-bottom: 4px;
+}
+
+/* ---------- credenciales ---------- */
+
+.credenciales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lab-space-2);
+  margin-top: var(--lab-space-4);
+}
+
+.chip {
+  display: inline-block;
+  background: var(--lab-border-soft);
+  color: var(--lab-text);
+  border-radius: 10px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+}
+
+/* ---------- bloque destacado ---------- */
+
+.destacado {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-left: 3px solid var(--lab-accent);
+  border-radius: var(--lab-radius);
+  padding: var(--lab-space-4);
+  margin-top: var(--lab-space-3);
+}
+
+.destacado h3 {
+  margin: 0 0 var(--lab-space-2);
+  font-size: 18px;
+  color: var(--lab-text-strong);
+}
+
+.destacado p {
+  margin: 0 0 var(--lab-space-2);
+  font-size: 15px;
+  max-width: 68ch;
+}
+
+.destacado p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- contacto ---------- */
+
+.contacto .acciones {
+  display: flex;
+  gap: var(--lab-space-3);
+  flex-wrap: wrap;
+  margin-top: var(--lab-space-3);
+}
+
+/* ---------- footer ---------- */
+
+.sitio-footer {
+  border-top: 1px solid var(--lab-border-soft);
+  padding: var(--lab-space-4) 0;
+  font-size: 13px;
+  color: var(--lab-text-muted);
+}
+
+.sitio-footer .contenedor {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--lab-space-3);
+  flex-wrap: wrap;
+}
+
+/* ---------- pagina privada ---------- */
+
+.puerta {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--lab-space-4);
+}
+
+.puerta-caja {
+  width: 100%;
+  max-width: 420px;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: var(--lab-radius-md);
+  padding: var(--lab-space-5);
+}
+
+.puerta-caja h1 {
+  margin: 0 0 var(--lab-space-2);
+  font-size: 22px;
+  color: var(--lab-text-strong);
+}
+
+.puerta-caja p {
+  margin: 0 0 var(--lab-space-3);
+  font-size: 14px;
+  color: var(--lab-text-muted);
+}
+
+.volver {
+  margin: var(--lab-space-3) 0 0;
+}
+
+.aviso {
+  background: rgba(210, 153, 34, 0.12);
+  border: 1px solid rgba(210, 153, 34, 0.4);
+  border-radius: var(--lab-radius);
+  padding: var(--lab-space-3);
+  font-size: 13px;
+  color: #d29922;
+  margin-top: var(--lab-space-3);
+}
+
+/* ---------- accesibilidad / foco ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--lab-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .sitio-header .contenedor {
+    flex-wrap: wrap;
+    padding-top: var(--lab-space-2);
+    padding-bottom: var(--lab-space-2);
+  }
+
+  .nav-principal {
+    margin-left: 0;
+    width: 100%;
+    gap: var(--lab-space-3);
+  }
+
+  .hero {
+    padding: 0 0 var(--lab-space-4);
+  }
+}
+
+
+/* ==========================================================================
+   ACTUALIZACIÓN VISUAL: FLIGHT-TESTED AGENT ECOSYSTEM & MODERN CARDS
+   ========================================================================== */
+
+/* 1. Flujo de agentes interactivo en el Ecosystem */
+.flujo-agentes {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 2rem 0 1.5rem 0;
+}
+
+@media (max-width: 820px) {
+  .flujo-agentes {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.paso-agente {
+  background: rgba(22, 27, 34, 0.85);
+  border: 1px solid rgba(48, 54, 61, 0.9);
+  border-radius: 8px;
+  padding: 1.25rem 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.paso-agente:hover {
+  transform: translateY(-2px);
+  border-color: #58a6ff;
+}
+
+.paso-agente strong {
+  color: #58a6ff;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  letter-spacing: -0.01em;
+}
+
+.paso-agente span {
+  color: #c9d1d9;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.flecha-flujo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8b949e;
+  font-size: 1.4rem;
+  font-weight: bold;
+  user-select: none;
+}
+
+@media (max-width: 820px) {
+  .flecha-flujo {
+    transform: rotate(90deg);
+    padding: 0.25rem 0;
+  }
+}
+
+.nota-cierre {
+  font-size: 0.92rem;
+  color: #8b949e;
+  border-left: 3px solid #3fb950;
+  padding-left: 0.85rem;
+  margin-top: 1.5rem;
+  line-height: 1.5;
+}
+
+.nota-cierre strong {
+  color: #e6edf3;
+}
+
+/* 2. Chips y Badges técnicos */
+.chip--destacado {
+  background: rgba(56, 139, 253, 0.15) !important;
+  color: #58a6ff !important;
+  border: 1px solid rgba(56, 139, 253, 0.35) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.76rem !important;
+}
+
+.credenciales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.tarjeta .chip {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+/* 3. Refinamiento de Tarjetas (Cards) */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tarjeta:hover {
+  border-color: rgba(88, 166, 255, 0.4);
+}
+
+.tarjeta ul {
+  margin-top: auto;
+  padding-left: 1.2rem;
+}
+
+.tarjeta li {
+  color: #8b949e;
+  font-size: 0.88rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+/* 4. Jerarquía del Hero */
+.hero .posicion strong {
+  color: #58a6ff;
+}

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Area privada: no indexar
+Disallow: /privado.html
+
+Sitemap: https://laurasaavedra.com/sitemap.xml
